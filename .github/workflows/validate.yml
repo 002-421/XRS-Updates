@@ -1,0 +1,19 @@
+name: Validate update trust and delivery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: node scripts/build-client.cjs
+      - run: node scripts/verify-channels.cjs
+      - name: No private source or credentials in the public channel
+        run: node scripts/audit-repository.cjs
