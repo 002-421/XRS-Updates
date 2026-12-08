@@ -6,8 +6,12 @@ async function main(){
   const tag=process.env.RELEASE_TAG;p.check(/^apps-[A-Za-z0-9._-]{1,90}$/.test(tag||''),'PUBLICATION_TAG');
   const candidate=JSON.parse(await fs.readFile(path.join('candidates',tag+'.json'),'utf8'));
   p.check(candidate.schemaVersion===1&&Array.isArray(candidate.entries)&&candidate.entries.length>0&&candidate.entries.length<=2,'PUBLICATION_CANDIDATE');
-  const release=JSON.parse(execFileSync('gh',['api','repos/'+p.REPOSITORY+'/releases/tags/'+tag],{encoding:'utf8'}));
-  p.check(release.draft===true,'PUBLICATION_IMMUTABLE');
+  // The by-tag endpoint excludes unpublished drafts. Enumerate the repository's
+  // authenticated releases and require exactly one matching unpublished draft.
+  const releases=JSON.parse(execFileSync('gh',['api','repos/'+p.REPOSITORY+'/releases?per_page=100'],{encoding:'utf8'}));
+  const matches=releases.filter(release=>release.tag_name===tag);
+  p.check(matches.length===1&&matches[0].draft===true,'PUBLICATION_IMMUTABLE');
+  const release=matches[0];
   const expected=candidate.entries.map(e=>e.filename).sort();
   p.check(JSON.stringify(release.assets.map(a=>a.name).sort())===JSON.stringify(expected),'PUBLICATION_ASSET_ALLOWLIST');
   await fs.mkdir('delivery',{recursive:true});
