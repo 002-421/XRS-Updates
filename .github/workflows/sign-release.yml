@@ -1,0 +1,44 @@
+name: Sign reviewed public update packages
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Draft tag with packages matching candidates/<tag>.json on reviewed main
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: signed-publication
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Inspect exact packages, sign with GitHub OIDC, verify real signatures and anonymous downloads
+        run: node scripts/sign-release.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-channel-candidates
+          path: delivery/*-stable.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-prerelease-channel-candidates
+          path: delivery/*-prerelease.json
+          if-no-files-found: ignore
