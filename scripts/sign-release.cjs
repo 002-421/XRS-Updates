@@ -44,4 +44,4 @@ async function main(){
   for(const entry of candidate.entries){const envelope=JSON.parse(await fs.readFile(path.join('delivery',entry.product+'-'+entry.channel+'.json'),'utf8'));p.verifyArtifact(await download(envelope.manifest.artifact.url,entry.size),envelope.manifest);}
   console.log('Published signed packages. Activate channels only through a separately checked PR.');
 }
-main().catch(e=>{console.error(e.code||e.message);process.exitCode=1;});
+main().catch(e=>{const code=e.code||e.message;console.error(typeof code==='string'&&/^[A-Z_]{3,70}$/.test(code)?code:'SIGNING_OR_PUBLICATION_FAILED');process.exitCode=1;});
