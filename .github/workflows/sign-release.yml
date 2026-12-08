@@ -6,6 +6,10 @@ on:
         description: Draft tag with packages matching candidates/<tag>.json on reviewed main
         required: true
         type: string
+      self_test:
+        description: Sign synthetic evidence only; never publish an application channel
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -31,7 +35,17 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - name: Inspect exact packages, sign with GitHub OIDC, verify real signatures and anonymous downloads
+        if: ${{ !inputs.self_test }}
         run: node scripts/sign-release.cjs
+      - name: Exercise real keyless signing and the production verifier without publishing an update
+        if: inputs.self_test
+        run: node scripts/sign-self-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: inputs.self_test
+        with:
+          name: real-signature-acceptance
+          path: out/signature-acceptance.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: signed-channel-candidates
