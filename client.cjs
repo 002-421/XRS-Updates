@@ -36,4 +36,12 @@ async function downloadUpdate({envelope,product,channel='stable',currentVersion,
   const file=path.join(directory,manifest.artifact.sha256+extension);try{await fs.writeFile(file,data,{flag:'wx',mode:0o600});}catch(e){if(e.code!=='EEXIST')throw e;p.verifyArtifact(await fs.readFile(file),manifest);}
   await writeAtomic(stateFile,next);return {file,version:manifest.version,sha256:manifest.artifact.sha256};
 }
-module.exports={download,checkUpdate,downloadUpdate,writeAtomic,readReceipt};
+async function localUpdate({manifestFile,artifactFile,product,currentVersion,stateFile}){
+  const stat=await fs.lstat(manifestFile);p.check(stat.isFile()&&!stat.isSymbolicLink()&&stat.size<=2000000,'UPDATE_LOCAL_MANIFEST');
+  const envelope=JSON.parse(await fs.readFile(manifestFile,'utf8'));const manifest=p.verifyEnvelope(envelope,{product,currentVersion});
+  p.check(p.compare(manifest.version,currentVersion)>=0,'UPDATE_DOWNGRADE');p.receipt(manifest,await readReceipt(stateFile));
+  const artifact=artifactFile||path.join(path.dirname(manifestFile),path.basename(new URL(manifest.artifact.url).pathname));
+  const info=await fs.lstat(artifact);p.check(info.isFile()&&!info.isSymbolicLink()&&info.size===manifest.artifact.size,'UPDATE_LOCAL_ARTIFACT');p.verifyArtifact(await fs.readFile(artifact),manifest);
+  return {envelope,version:manifest.version,sha256:manifest.artifact.sha256,notes:manifest.notes,channel:manifest.channel,available:p.compare(manifest.version,currentVersion)>0,currentVersion,file:artifact,signature:'Sigstore signature and local package verified'};
+}
+module.exports={download,checkUpdate,downloadUpdate,localUpdate,writeAtomic,readReceipt,verifyEnvelope:p.verifyEnvelope,verifyArtifact:p.verifyArtifact,channelUrl:p.channelUrl};
