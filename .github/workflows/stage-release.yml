@@ -1,0 +1,31 @@
+name: Stage audited installer bytes with the repository token
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Reviewed candidates/<tag>.json with an exact delivery ref and commit
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: signed-publication
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/stage-release.cjs

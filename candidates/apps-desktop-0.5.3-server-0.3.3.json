@@ -29,5 +29,10 @@
       "windowsRun": 48099592518,
       "notes": "Подписанные обновления через XRS-Updates. Shared Core 1.0.0 и каталог 1.0.10 сохранены. Обновление центрального сервера, учёт несохранённых окон, компактная панель врача и централизованные каталоги. Полный Web Manager — отдельный этап."
     }
-  ]
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.5.3-server-0.3.3",
+    "rootCommit": "a189a5fe3dd03e1e72107224fb4fd44edf142e8a",
+    "commit": "c6252ddb66e383885aefc11c3734ae131c89b77a"
+  }
 }
