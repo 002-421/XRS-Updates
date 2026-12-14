@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.5.5",
+      "minimumVersion": "0.5.3",
+      "previousVersion": "0.5.4",
+      "sequence": 3,
+      "filename": "XRS-Desktop-Setup-0.5.5.zip",
+      "sha256": "e463596e6277c92c7cdbc824f4217655ddccc97f4b4f6079a65075dbe3d937a8",
+      "size": 37818552,
+      "sourceCommit": "2ca76da8f892fb52433376744c58aa9933a02ba3",
+      "windowsRun": 49247963020,
+      "notes": "Восстановлена централизованная публикация через XRS-Templates. В описании и заключении можно свободно менять текст, размеры и подсветку. Проверка обязательных служебных блоков сохранена."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.5.5",
+    "rootCommit": "bd2d29c69c65ed3c5c8a86cce74940cd23d5a6e1",
+    "commit": "bd2d29c69c65ed3c5c8a86cce74940cd23d5a6e1"
+  }
+}
