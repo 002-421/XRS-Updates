@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.5.4",
+      "minimumVersion": "0.5.3",
+      "previousVersion": "0.5.3",
+      "sequence": 2,
+      "filename": "XRS-Desktop-Setup-0.5.4.zip",
+      "sha256": "2247b10cfcea779c016b2b95893eeb5d94937d999d3f04dc1012c16f123b7bc1",
+      "size": 37809791,
+      "sourceCommit": "7074fbf7f62e78380a6ad50c4f84ac2635c11e39",
+      "windowsRun": 49206240283,
+      "notes": "Выборочная установка личных редакций без GitHub. Предпросмотр, проверка открытия и откат. Сохранены текст, независимые размеры, ручная подсветка и Shared Core 1.0.0."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.5.4",
+    "rootCommit": "16e97550cf6700fabeadb0d9cf7bc1b0f7dd1727",
+    "commit": "16e97550cf6700fabeadb0d9cf7bc1b0f7dd1727"
+  }
+}
