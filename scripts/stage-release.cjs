@@ -6,7 +6,7 @@ const {execFileSync}=require('node:child_process');
 const p=require('../protocol.cjs');
 function candidateFiles(candidate,tag){
   p.check(/^apps-[A-Za-z0-9._-]{1,90}$/.test(tag||''),'STAGING_TAG');
-  p.check(candidate?.schemaVersion===1&&Array.isArray(candidate.entries)&&candidate.entries.length===2,'STAGING_CANDIDATE');
+  p.check(candidate?.schemaVersion===1&&Array.isArray(candidate.entries)&&(candidate.entries.length===2||(candidate.entries.length===1&&candidate.entries[0]?.product==='desktop')),'STAGING_CANDIDATE');
   const files=new Map();const products=new Set();
   for(const entry of candidate.entries){
     p.check(['desktop','server'].includes(entry.product)&&!products.has(entry.product),'STAGING_PRODUCT');products.add(entry.product);
@@ -24,9 +24,9 @@ function verifyTransfer(candidate,tag,cwd=process.cwd()){
   const git=(args,options={})=>execFileSync('git',args,{cwd,...options});
   // Inspect raw parent headers: shallow grafts must not hide private history.
   const parents=commit=>git(['cat-file','-p',commit],{encoding:'utf8'}).split('\n\n')[0].split('\n').filter(line=>line.startsWith('parent ')).map(line=>line.slice(7)).join(' ');
-  p.check(parents(transfer.rootCommit)===''&&parents(transfer.commit)===transfer.rootCommit,'STAGING_HISTORY');
+  p.check(parents(transfer.rootCommit)===''&&(files.size===1?transfer.commit===transfer.rootCommit:parents(transfer.commit)===transfer.rootCommit),'STAGING_HISTORY');
   const result=new Map();
-  for(const commit of [transfer.rootCommit,transfer.commit]){
+  for(const commit of new Set([transfer.rootCommit,transfer.commit])){
     const rows=git(['ls-tree','-rz',commit],{encoding:'utf8'}).split('\0').filter(Boolean);
     p.check(rows.length>0&&rows.length<=files.size&&(commit!==transfer.commit||rows.length===files.size),'STAGING_TREE');
     for(const row of rows){

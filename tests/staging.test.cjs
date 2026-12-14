@@ -22,3 +22,17 @@ test('verified two-package orphan transfer returns the exact approved bytes',t=>
 test('a clean final tree cannot hide source files in transfer history',t=>{const f=fixture(t,{hiddenSource:true});assert.throws(()=>verifyTransfer(f.candidate,tag,f.cwd),/STAGING_TREE/);});
 test('package substitution and symlinks are rejected before upload',t=>{const f=fixture(t);const changed=structuredClone(f.candidate);changed.entries[1].sha256='a'.repeat(64);assert.throws(()=>verifyTransfer(changed,tag,f.cwd),/UPDATE_PACKAGE_HASH/);const file=path.join(f.cwd,f.candidate.entries[1].filename);fs.unlinkSync(file);fs.symlinkSync(f.candidate.entries[0].filename,file);f.git('add','-A');f.git('commit','--amend','--no-edit');f.candidate.transfer.commit=f.git('rev-parse','HEAD');assert.throws(()=>verifyTransfer(f.candidate,tag,f.cwd),/STAGING_TREE/);});
 test('a shallow boundary cannot disguise private ancestors as an orphan root',t=>{const f=fixture(t,{privateAncestor:true});fs.writeFileSync(path.join(f.cwd,'.git','shallow'),f.candidate.transfer.rootCommit+'\n');assert.throws(()=>verifyTransfer(f.candidate,tag,f.cwd),/STAGING_HISTORY/);});
+test('Desktop-only transfer requires exactly one orphan with only the reviewed ZIP',t=>{
+  for(const options of [{},{hiddenSource:true},{privateAncestor:true}]){
+    const f=fixture(t,options),single=f.candidate;
+    single.entries=single.entries.slice(0,1);
+    assert.throws(()=>verifyTransfer(single,tag,f.cwd),/STAGING_HISTORY/);
+    single.transfer.commit=single.transfer.rootCommit;
+    if(options.hiddenSource||options.privateAncestor)assert.throws(()=>verifyTransfer(single,tag,f.cwd),/STAGING_TREE|STAGING_HISTORY/);
+    else{
+      const data=verifyTransfer(single,tag,f.cwd),[entry]=single.entries;
+      assert.equal(data.size,1);assert.equal(p.digest(data.get(entry.filename)),entry.sha256);
+      entry.sha256='b'.repeat(64);assert.throws(()=>verifyTransfer(single,tag,f.cwd),/UPDATE_PACKAGE_HASH/);
+    }
+  }
+});
