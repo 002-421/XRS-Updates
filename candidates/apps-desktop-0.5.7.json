@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.5.7",
+      "sharedCore": "1.0.0",
+      "minimumVersion": "0.5.3",
+      "previousVersion": "0.5.6",
+      "sequence": 5,
+      "filename": "XRS-Desktop-Setup-0.5.7.zip",
+      "sha256": "b8dec33c4672bf0eb5856a321ef12cd18e2b386717d561e2b3402e6709b846e7",
+      "size": 37821745,
+      "sourceCommit": "7cb10cc3571325d6cd56687fe74996adf79b4505",
+      "windowsRun": 49534211934,
+      "notes": "Совместимость с обновлениями Shared Core 1.x. После перезапуска повторно проверьте обновления в настройках XRS."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.5.7",
+    "rootCommit": "7936f48c8f4ce3083eebc0f2e64f4d56c17ac2a8",
+    "commit": "7936f48c8f4ce3083eebc0f2e64f4d56c17ac2a8"
+  }
+}
