@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.5.8",
+      "sharedCore": "1.1.0",
+      "minimumVersion": "0.5.7",
+      "previousVersion": "0.5.7",
+      "sequence": 6,
+      "filename": "XRS-Desktop-Setup-0.5.8.zip",
+      "sha256": "57dc35d0453a662caea51b20d581bed52cce9b49bfa8472d71fff6a16507b28c",
+      "size": 37824010,
+      "sourceCommit": "1cba878ab613cf01f0309bbb5cbda5309d0af153",
+      "windowsRun": 49535540068,
+      "notes": "Автономный AI Review, исправления одним нажатием, медицинская терминология, грамматика и упрощённая публикация шаблонов. Shared Core 1.1.0."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.5.8",
+    "rootCommit": "04b6c8ac600c21b3958a8dc321712dbc858e2529",
+    "commit": "04b6c8ac600c21b3958a8dc321712dbc858e2529"
+  }
+}
