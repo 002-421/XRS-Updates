@@ -7,4 +7,10 @@ test('credentials, private repositories and arbitrary artifact URLs are rejected
 test('expired or future-dated channels fail closed',()=>{const m=manifest();assert.throws(()=>p.validateManifest({...m,expiresAt:new Date(now-1).toISOString()}));assert.throws(()=>p.validateManifest({...m,publishedAt:new Date(now+600000).toISOString()}));});
 test('package substitution, replay, equivocation and downgrade are rejected',()=>{const m=manifest();p.verifyArtifact(Buffer.from('synthetic'),m);assert.throws(()=>p.verifyArtifact(Buffer.from('tampered!'),m));const previous=p.receipt({...m,sequence:2});assert.throws(()=>p.receipt(m,previous),/UPDATE_REPLAY/);assert.throws(()=>p.receipt({...m,sequence:2,notes:'changed'},previous),/UPDATE_EQUIVOCATION/);assert.throws(()=>p.receipt({...m,sequence:3,version:'0.5.2'},previous),/UPDATE_DOWNGRADE/);});
 test('an unsigned declaration or made-up signature is never accepted',()=>{assert.throws(()=>p.verifyEnvelope({manifest:manifest()}),/UPDATE_SIGNATURE/);assert.throws(()=>p.verifyEnvelope({manifest:manifest(),bundle:{}}),/UPDATE_SIGNATURE/);});
-test('only the fixed public channel is selected',()=>{assert.equal(p.channelUrl('desktop','stable'),'https://raw.githubusercontent.com/002-421/XRS-Updates/main/channels/desktop-stable.json');assert.throws(()=>p.channelUrl('../private','stable'));});
+test('only the fixed public channel is selected',()=>{assert.equal(p.channelUrl('desktop','stable'),'https://raw.githubusercontent.com/002-421/XRS-Updates/main/channels/desktop-stable-v2.json');assert.throws(()=>p.channelUrl('../private','stable'));});
+test('Core minors preserve schema and API compatibility, incompatible majors fail closed',()=>{
+ for(const sharedCore of ['1.0.0','1.1.0','1.17.31'])p.validateManifest({...manifest(),sharedCore});
+ for(const sharedCore of [undefined,'0.9.9','2.0.0','1.0','1.0.0-dev'])assert.throws(()=>p.validateManifest({...manifest(),sharedCore}));
+ for(const change of [{serverApi:4},{databaseSchema:4},{dataSchema:2}])assert.throws(()=>p.validateManifest({...manifest(),sharedCore:'1.2.3',...change}));
+ assert.equal(p.channelUrl('server','stable'),p.CHANNEL_BASE+'server-stable.json');
+});

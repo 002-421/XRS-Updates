@@ -33,7 +33,7 @@ function validateManifest(m,{product,channel,currentVersion,now=Date.now(),allow
   if(product)check(product===m.product,'UPDATE_PRODUCT');if(channel)check(channel===m.channel,'UPDATE_CHANNEL');
   version(m.version);version(m.minimumVersion);
   check(Number.isSafeInteger(m.sequence)&&m.sequence>0,'UPDATE_SEQUENCE');
-  check(m.platform==='win32-x64'&&m.sharedCore==='1.0.0'&&m.dataSchema===1&&m.serverApi===3&&m.databaseSchema===3,'UPDATE_COMPATIBILITY');
+  check(m.platform==='win32-x64'&&version(m.sharedCore)[0]===1&&m.dataSchema===1&&m.serverApi===3&&m.databaseSchema===3,'UPDATE_COMPATIBILITY');
   const published=Date.parse(m.publishedAt),expires=Date.parse(m.expiresAt);
   check(Number.isFinite(published)&&Number.isFinite(expires)&&published<=now+300000&&expires>published&&expires-published<=90*86400000,'UPDATE_DATE');
   if(!allowExpired)check(expires>now,'UPDATE_EXPIRED');
@@ -73,5 +73,7 @@ function receipt(manifest,previous){
   }
   return {product:manifest.product,channel:manifest.channel,sequence:manifest.sequence,version:manifest.version,manifestSha256:hash};
 }
-function channelUrl(product,channel){check(['desktop','server'].includes(product)&&['stable','prerelease'].includes(channel),'UPDATE_CHANNEL');return CHANNEL_BASE+product+'-'+channel+'.json';}
+function channelUrl(product,channel){check(['desktop','server'].includes(product)&&['stable','prerelease'].includes(channel),'UPDATE_CHANNEL');// 0.5.6 and earlier can only verify the Core 1.0.0 bridge.
+  const suffix=product==='desktop'&&channel==='stable'?'-v2':'';
+  return CHANNEL_BASE+product+'-'+channel+suffix+'.json';}
 module.exports={REPOSITORY,IDENTITY,ISSUER,CHANNEL_BASE,bytes,canonical,digest,version,compare,artifactUrl,validateManifest,verifySignature,verifyEnvelope,verifyArtifact,receipt,channelUrl,check,fail};
