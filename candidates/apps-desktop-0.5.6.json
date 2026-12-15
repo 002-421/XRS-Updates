@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.5.6",
+      "minimumVersion": "0.5.3",
+      "previousVersion": "0.5.5",
+      "sequence": 4,
+      "filename": "XRS-Desktop-Setup-0.5.6.zip",
+      "sha256": "4348400b365ef3a128a8f4159ee3d76692426bf8e6bca07f9448e7e74a3aac19",
+      "size": 37821637,
+      "sourceCommit": "dee31de306ebfbd35427a5f5ff961d71bd660369",
+      "windowsRun": 49441785644,
+      "notes": "Исправлен контроль целостности Publisher, добавлена ручная резервная копия и команда удаления заливки документа. Установка теперь выполняется в %APPDATA%\\XRS. Для перехода со старого расположения выполните однократную установку через Setup 0.5.6. Старые папки и документы сохраняются."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.5.6",
+    "rootCommit": "d303a204c0c87d838cc55d3253afd336de34c962",
+    "commit": "d303a204c0c87d838cc55d3253afd336de34c962"
+  }
+}
