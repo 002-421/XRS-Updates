@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.6.0",
+      "sharedCore": "1.1.0",
+      "minimumVersion": "0.5.7",
+      "previousVersion": "0.5.8",
+      "sequence": 7,
+      "filename": "XRS-Desktop-Setup-0.6.0.zip",
+      "sha256": "616ef6765f2fef99575fc449c7558cbe9ec1119a137dd96deb9ab545bf89f37f",
+      "size": 37899664,
+      "sourceCommit": "8ed5be0d151c8d8da0b48017c58336def9c85100",
+      "windowsRun": 49701758112,
+      "notes": "Медицинский справочник XRS в отдельном окне. 86 карточек для ознакомления, медицинских утверждений пока нет. После обновления перезапустите XRS для подключения окна. В настройках доступны отдельное обновление и администрирование справочника."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.6.0",
+    "rootCommit": "40aa5b3c46eb9b118ab642f1bfff953eb8adeaa5",
+    "commit": "40aa5b3c46eb9b118ab642f1bfff953eb8adeaa5"
+  }
+}
