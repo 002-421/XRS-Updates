@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.6.1",
+      "sharedCore": "1.1.0",
+      "minimumVersion": "0.5.7",
+      "previousVersion": "0.6.0",
+      "sequence": 8,
+      "filename": "XRS-Desktop-Setup-0.6.1.zip",
+      "sha256": "5511cf833ec63e7b4fe2d4d251567e0efb150bb5b1e614eb97d1cf114fabba48",
+      "size": 37899177,
+      "sourceCommit": "ddea0898021178ecdd638bba320e4cd8ea4a8d67",
+      "windowsRun": 50464546783,
+      "notes": "Убрана верхняя плашка статуса карточки медицинского справочника. Данные и внутренние статусы сохранены. Штатное обновление сохраняет пользовательские документы и настройки."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.6.1",
+    "rootCommit": "7cd0b30ee611e72ddc157718ee9cb191d1397a95",
+    "commit": "7cd0b30ee611e72ddc157718ee9cb191d1397a95"
+  }
+}
