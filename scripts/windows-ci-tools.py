@@ -2,15 +2,14 @@
 import hashlib,json,os,pathlib,re,urllib.request,zipfile,io
 root=pathlib.Path(os.environ['RUNNER_TOOL_CACHE'])/'xrs-ci-tools'
 paths=[pathlib.Path(os.environ['ProgramFiles'])/'Git/bin']
-for repo,pattern,folder,exe in [('PowerShell/PowerShell',r'PowerShell-[0-9.]+-win-x64.zip','powershell','pwsh.exe'),('cli/cli',r'gh_[0-9.]+_windows_amd64.zip','github','bin/gh.exe')]:
- req=urllib.request.Request('https://api.github.com/repos/'+repo+'/releases/latest',headers={'Accept':'application/vnd.github+json','User-Agent':'XRS-CI'})
- with urllib.request.urlopen(req,timeout=60) as response:release=json.load(response)
- assert not release['draft'] and not release['prerelease']
- asset,=[a for a in release['assets'] if re.fullmatch(pattern,a['name'])]
- assert asset['browser_download_url'].startswith('https://github.com/'+repo+'/releases/download/')
- digest=asset.get('digest','');assert re.fullmatch('sha256:[a-f0-9]{64}',digest), 'Missing official asset SHA-256'
- assert 0<asset['size']<300*1024*1024
- print('Preparing',repo,release['tag_name'],flush=True)
+tools=[('PowerShell/PowerShell','v7.7.1','PowerShell-7.7.1-win-x64.zip',115465936,'8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48','powershell','pwsh.exe'),
+       ('cli/cli','v2.108.0','gh_2.108.0_windows_amd64.zip',15420133,'fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7','github','bin/gh.exe')]
+for repo,tag,name,size,sha,folder,exe in tools:
+ # Pin the official release reviewed during runner migration. Cached jobs need no API call.
+ release={'tag_name':tag}
+ asset={'size':size,'browser_download_url':'https://github.com/'+repo+'/releases/download/'+tag+'/'+name}
+ digest='sha256:'+sha
+ print('Preparing',repo,tag,flush=True)
  cache=root/digest[7:];cache.mkdir(parents=True,exist_ok=True)
  package=cache/'tool.zip'
  data=package.read_bytes() if package.exists() else b''
