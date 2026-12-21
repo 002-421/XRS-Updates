@@ -1,7 +1,9 @@
 """Prepare official portable CI tools without changing Windows security policy."""
-import hashlib,json,os,pathlib,re,urllib.request,zipfile,io
+import hashlib,json,os,pathlib,re,urllib.request,zipfile,io,sys
+assert sys.version_info[:2]==(3,12), 'Python 3.12 is required on the XRS runner'
+print('Using installed Python',sys.version.split()[0],flush=True)
 root=pathlib.Path(os.environ['RUNNER_TOOL_CACHE'])/'xrs-ci-tools'
-paths=[pathlib.Path(os.environ['ProgramFiles'])/'Git/bin']
+paths=[pathlib.Path(os.environ['ProgramFiles'])/'Git/bin',pathlib.Path(sys.executable).parent]
 tools=[('PowerShell/PowerShell','v7.7.1','PowerShell-7.7.1-win-x64.zip',115465936,'8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48','powershell','pwsh.exe'),
        ('cli/cli','v2.108.0','gh_2.108.0_windows_amd64.zip',15420133,'fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7','github','bin/gh.exe')]
 for repo,tag,name,size,sha,folder,exe in tools:
