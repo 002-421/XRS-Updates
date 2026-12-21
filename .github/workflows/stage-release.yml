@@ -23,6 +23,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare official portable Windows tools
+        shell: cmd
+        run: python scripts/windows-ci-tools.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
