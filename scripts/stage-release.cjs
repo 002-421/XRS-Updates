@@ -59,11 +59,11 @@ async function main(){
   // Audit every exact package before the first Release-asset mutation.
   for(const [filename,data] of packages){
     const file=path.join('delivery',filename);await fs.writeFile(file,data,{flag:'wx'});
-    if(filename.endsWith('.zip'))execFileSync(process.platform==='win32'?'python':'python3',['scripts/audit-package.py',file],{stdio:'inherit'});
+    if(filename.endsWith('.zip'))execFileSync('python3',['scripts/audit-package.py',file],{stdio:'inherit'});
     else{
       await fs.mkdir('delivery/inspect-server');
       execFileSync('7z',['x','-y','-odelivery/inspect-server',file],{stdio:'ignore'});
-      execFileSync(process.platform==='win32'?'python':'python3',['scripts/audit-package.py','delivery/inspect-server'],{stdio:'inherit'});
+      execFileSync('python3',['scripts/audit-package.py','delivery/inspect-server'],{stdio:'inherit'});
     }
   }
   for(const entry of candidate.entries){
