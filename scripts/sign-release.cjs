@@ -26,11 +26,11 @@ async function main(){
     p.check(/^[a-f0-9]{40}$/.test(entry.sourceCommit)&&Number.isSafeInteger(entry.windowsRun)&&entry.windowsRun>0,'PUBLICATION_PROVENANCE');
     if(entry.product==='desktop'){
       // The exact archive is inspected, not merely its claimed extension.
-      execFileSync('python3',['scripts/audit-package.py',path.join('delivery',entry.filename)],{stdio:'inherit'});
+      execFileSync(process.platform==='win32'?'python':'python3',['scripts/audit-package.py',path.join('delivery',entry.filename)],{stdio:'inherit'});
     }else{
       const directory=path.join('delivery','inspect-server');await fs.mkdir(directory,{recursive:true});
       execFileSync('7z',['x','-y','-o'+directory,path.join('delivery',entry.filename)],{stdio:'ignore'});
-      execFileSync('python3',['scripts/audit-package.py',directory],{stdio:'inherit'});
+      execFileSync(process.platform==='win32'?'python':'python3',['scripts/audit-package.py',directory],{stdio:'inherit'});
     }
     const bundle=await sign(p.bytes(manifest),{timeout:20000,retry:2});
     const envelope={manifest,bundle};p.verifyEnvelope(envelope,{product:entry.product,channel:entry.channel});
