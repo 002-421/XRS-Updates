@@ -28,3 +28,7 @@ for repo,tag,name,size,sha,folder,exe in tools:
  print(repo,release['tag_name'],digest)
 with open(os.environ['GITHUB_PATH'],'a',encoding='utf-8') as output:
  for path in paths:output.write(str(path)+'\n')
+
+# Subsequent steps inherit the short runner-owned temp path, including PS 5.1 tests.
+with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as output:
+ for key in ['TEMP','TMP']:output.write(key+'='+os.environ['RUNNER_TEMP']+'\n')
