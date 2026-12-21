@@ -17,41 +17,44 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sign:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    if: github.repository == '002-421/XRS-Updates' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
       contents: write
       id-token: write
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-          cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - name: Inspect exact packages, sign with GitHub OIDC, verify real signatures and anonymous downloads
         if: ${{ !inputs.self_test }}
         run: node scripts/sign-release.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Exercise real keyless signing and the production verifier without publishing an update
         if: inputs.self_test
         run: node scripts/sign-self-test.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: inputs.self_test
         with:
           name: real-signature-acceptance
           path: out/signature-acceptance.json
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: signed-channel-candidates
           path: delivery/*-stable.json
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: signed-prerelease-channel-candidates
           path: delivery/*-prerelease.json
