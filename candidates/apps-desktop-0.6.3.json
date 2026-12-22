@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.6.3",
+      "sharedCore": "1.1.0",
+      "minimumVersion": "0.5.7",
+      "previousVersion": "0.6.2",
+      "sequence": 10,
+      "filename": "XRS-Desktop-Setup-0.6.3.zip",
+      "sha256": "f6d119a65c5d1662fd78aa373dd22b2bbdf9314524a40f07574ed4a3808afb23",
+      "size": 37899879,
+      "sourceCommit": "696a639e74c93c94d4d27e09ebecd5ad29cf6354",
+      "windowsRun": 51004994016,
+      "notes": "Исправлено автоматическое снятие системной жёлтой подсветки после локального сохранения шаблона. Сохранены ручная заливка, независимые размеры и пользовательские данные. Каталог шаблонов не изменён."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.6.3",
+    "rootCommit": "ef1a3439549eace726105fa1b33f2a488b01bc8a",
+    "commit": "ef1a3439549eace726105fa1b33f2a488b01bc8a"
+  }
+}
