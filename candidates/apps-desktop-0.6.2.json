@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "desktop",
+      "channel": "stable",
+      "version": "0.6.2",
+      "sharedCore": "1.1.0",
+      "minimumVersion": "0.5.7",
+      "previousVersion": "0.6.1",
+      "sequence": 9,
+      "filename": "XRS-Desktop-Setup-0.6.2.zip",
+      "sha256": "09683b7f76c7008bd90d56fab8306fb0e07a0c68e3e259709aff63aa5b112bed",
+      "size": 37898425,
+      "sourceCommit": "fae8b1f0af66a6025d2dc639bee7e58a9078cc27",
+      "windowsRun": 50818153423,
+      "notes": "В DOCX врач и дата экспортируются обычными редактируемыми абзацами. Сохранены место для физической печати, положение и настройки электронной подписи."
+    }
+  ],
+  "transfer": {
+    "ref": "refs/heads/delivery/apps-desktop-0.6.2",
+    "rootCommit": "67725c2ccd537be5e85c3454c9002743e2142245",
+    "commit": "67725c2ccd537be5e85c3454c9002743e2142245"
+  }
+}
